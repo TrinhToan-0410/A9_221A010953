@@ -19,9 +19,14 @@ public class FunctionalTest {
    onView(withId(R.id.btnThem)).perform(click());
    onView(withId(R.id.tvThongKe)).check(matches(withText(allOf(containsString("6 món"),containsString("200.000")))));
    onView(withId(R.id.edtTim)).perform(replaceText("Mon test"),closeSoftKeyboard());
+   s.recreate();
+   onView(withId(R.id.edtTim)).check(matches(withText("Mon test")));
+   onView(withId(R.id.tvThongKe)).check(matches(withText(containsString("6 món"))));
    onData(anything()).inAdapterView(withId(R.id.lvMonAn)).atPosition(0).perform(longClick());
    onView(withId(R.id.tvTrong)).check(matches(withText("Không tìm thấy món phù hợp")));
    onView(withId(R.id.tvThongKe)).check(matches(withText(allOf(containsString("5 món"),containsString("190.000")))));
+   s.recreate();
+   onView(withId(R.id.tvThongKe)).check(matches(withText(containsString("5 món"))));
   }
  }
  @Test public void emptyNameValidation() {

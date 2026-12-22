@@ -55,7 +55,11 @@ public class MainActivity extends AppCompatActivity {
  
         edtTim = findViewById(R.id.edtTim);
         tvThongKe = findViewById(R.id.tvThongKe);
-        taoDuLieuMau();
+        if (savedInstanceState != null && savedInstanceState.containsKey("danhSach")) {
+            danhSach.addAll((ArrayList<MonAn>) savedInstanceState.getSerializable("danhSach"));
+        } else {
+            taoDuLieuMau();
+        }
  
         adapter = new MonAnAdapter(this, hienThi);
         lvMonAn.setAdapter(adapter);
@@ -89,6 +93,11 @@ public class MainActivity extends AppCompatActivity {
         btnThem.setOnClickListener(v -> themMon());
     }
  
+    @Override protected void onSaveInstanceState(Bundle out) {
+        out.putSerializable("danhSach", new ArrayList<>(danhSach));
+        super.onSaveInstanceState(out);
+    }
+
     private void capNhatDanhSach() {
         String tuKhoa = edtTim.getText().toString().trim().toLowerCase(Locale.ROOT);
         long tongGia = 0;
